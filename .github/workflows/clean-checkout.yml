@@ -1,0 +1,26 @@
+name: Clean checkout static checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify required local assets
+        run: |
+          test -s "index.html"
+          test -s "style.css"
+          test -s "main.js"
+          test -s "paragraphs.js"
+      - name: Check JavaScript syntax
+        run: |
+          node --input-type=module --check < main.js
+          node --input-type=module --check < paragraphs.js
