@@ -32,3 +32,7 @@ With the server running, open **http://localhost:8000/** in Edge or Chrome. Pres
 ---
 
 # Typing-Speed-Test
+
+## Scoring
+
+The test uses elapsed monotonic time, supports 1, 5 and 10-minute sessions, and extends the passage as needed. Gross WPM is characters entered divided by five and elapsed minutes; accuracy is the percentage of currently entered characters matching the passage. Corrected mistakes are not separately penalized. Start and reset are explicit; scores are not arbitrarily capped.

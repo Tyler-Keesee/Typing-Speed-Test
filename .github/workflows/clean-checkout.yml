@@ -24,3 +24,7 @@ jobs:
         run: |
           node --input-type=module --check < main.js
           node --input-type=module --check < paragraphs.js
+
+      - run: npm install --no-save --package-lock=false playwright@1.66.0
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.cjs
